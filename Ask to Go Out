@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>A Special Question ❤️</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial, sans-serif;
+            margin-top: 100px;
+            background-color: #ffe6f0;
+        }
+        h1 {
+            color: #ff3399;
+        }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 18px;
+            cursor: pointer;
+            border: none;
+            border-radius: 8px;
+        }
+        .yes {
+            background-color: #4CAF50;
+            color: white;
+        }
+        .no {
+            background-color: #f44336;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="question">Will you go out with me? 💕</h1>
+
+    <div id="buttons">
+        <button class="yes" onclick="sayYes()">Yes</button>
+        <button class="no" onclick="sayNo()">No</button>
+    </div>
+
+    <script>
+        let noCount = 0;
+
+        function sayYes() {
+            document.getElementById("question").innerHTML = 
+                "Yay!!! ❤️ Pick a date and time:";
+            document.getElementById("buttons").innerHTML = `
+                <input type="date" id="date"><br><br>
+                <input type="time" id="time"><br><br>
+                <button class="yes" onclick="confirmDate()">Confirm</button>
+            `;
+        }
+
+        function confirmDate() {
+            let date = document.getElementById("date").value;
+            let time = document.getElementById("time").value;
+
+            if (date && time) {
+                document.getElementById("question").innerHTML = 
+                    "It's a date! ❤️ See you on " + date + " at " + time + "!";
+                document.getElementById("buttons").innerHTML = "";
+            } else {
+                alert("Please select both date and time 😊");
+            }
+        }
+
+        function sayNo() {
+            noCount++;
+            const messages = [
+                "Are you sure? 🥺",
+                "Really sure? 💔",
+                "Think again? 😅",
+                "I'll bring snacks! 🍫",
+                "Last chance? ❤️"
+            ];
+            document.getElementById("question").innerHTML = 
+                messages[Math.min(noCount - 1, messages.length - 1)];
+        }
+    </script>
+
+</body>
+</html>
